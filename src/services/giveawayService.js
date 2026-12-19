@@ -411,6 +411,7 @@ export async function endGiveaway(client, giveaway, guildId, endedBy) {
  * @param {Object} client - The Discord client
  */
 export async function checkGiveaways(client) {
+  return;
   try {
     if (!client.db) {
       logger.warn('Database not available for giveaway check');
