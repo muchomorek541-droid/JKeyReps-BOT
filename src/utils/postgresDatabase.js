@@ -58,7 +58,7 @@ class PostgreSQLDatabase {
                     keepalives: pgConfig.options.keepalives,
                     keepalives_idle: pgConfig.options.keepalives_idle,
                 });
-
+this.pool.on('error', (err) => console.error('PG Pool error:', err.message));
                 const client = await this.pool.connect();
                 await client.query('SELECT NOW()');
                 client.release();
